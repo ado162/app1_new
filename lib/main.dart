@@ -208,8 +208,7 @@ class _ObravovkaKontaktovState extends State<ObravovkaKontaktov> {
     // Výstrahy (posledné 3)
     List<Map<String, dynamic>> posledneVystrahy = List.from(vystrahyVlny);
     posledneVystrahy.sort(
-      (a, b) => (b['vzdialenost'] ?? 0).compareTo(a['vzdialenost'] ?? 0),
-    );
+        (a, b) => (b['vzdialenost'] ?? 0).compareTo(a['vzdialenost'] ?? 0));
 
     for (int i = 0; i < min(3, posledneVystrahy.length); i++) {
       final v = posledneVystrahy[i];
@@ -242,117 +241,93 @@ class _ObravovkaKontaktovState extends State<ObravovkaKontaktov> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('📡 Radiovi Kamaradi'),
-        backgroundColor: Colors.blueGrey,
-      ),
+          title: const Text('Radiovi Kamaradi'), backgroundColor: Colors.blueGrey),
       body: Column(
         children: [
           Container(
             padding: const EdgeInsets.all(12),
             color: Colors.black26,
-            child: Row(
-              children: [
-                const Icon(Icons.radio, color: Colors.greenAccent),
-                const SizedBox(width: 10),
-                Text('Tvoj volaci znak: $_mojaPrezyvka'),
-              ],
-            ),
+            child: Row(children: [
+              const Icon(Icons.radio, color: Colors.greenAccent),
+              const SizedBox(width: 10),
+              Text('Tvoj volaci znak: $_mojaPrezyvka')
+            ]),
           ),
           Expanded(
             child: ListView(
               children: [
-                // MAPA - ŽLTÁ FARBA
+                // MAPA - ZLTÁ FARBA
                 ListTile(
                   leading: const CircleAvatar(
-                    backgroundColor: Colors.amber,
-                    child: Icon(Icons.map, color: Colors.black),
-                  ),
-                  title: const Text(
-                    'MAP - Mapy',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.amber,
-                    ),
-                  ),
+                      backgroundColor: Colors.amber,
+                      child: Icon(Icons.map, color: Colors.black)),
+                  title: const Text('MAP - Mapy',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.amber)),
                   subtitle: const Text('Polohy kontaktov a vystraho'),
-                  trailing: const Icon(
-                    Icons.chevron_right,
-                    color: Colors.amber,
-                  ),
+                  trailing:
+                      const Icon(Icons.chevron_right, color: Colors.amber),
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(
                       builder: (context) => MapovyScreen(
-                        body: _getMapoveBody(),
-                        formatCas: _formatujCas,
-                      ),
+                          body: _getMapoveBody(),
+                          formatCas: _formatujCas),
                     ),
                   ),
                 ),
                 const Divider(),
 
-                // VÝSTRAHY
+                // VYSTRAHY
                 ListTile(
                   leading: const CircleAvatar(
-                    backgroundColor: Colors.red,
-                    child: Icon(Icons.warning, color: Colors.white),
-                  ),
-                  title: const Text(
-                    'VYSTRAHA - Nezname pakety',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.red,
-                    ),
-                  ),
+                      backgroundColor: Colors.red,
+                      child: Icon(Icons.warning, color: Colors.white)),
+                  title: const Text('VYSTRAHA - Nezname pakety',
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold, color: Colors.red)),
                   subtitle: const Text('Pasivny radar eteru'),
-                  trailing: const Icon(Icons.chevron_right, color: Colors.red),
+                  trailing:
+                      const Icon(Icons.chevron_right, color: Colors.red),
                   onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          ObrazovkaVystrah(vystrahy: vystrahyVlny),
-                    ),
-                  ),
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              ObrazovkaVystrah(vystrahy: vystrahyVlny))),
                 ),
                 const Divider(),
 
                 // KONTAKTY
-                ..._kamarati.map(
-                  (k) => ListTile(
-                    leading: const CircleAvatar(
+                ..._kamarati.map((k) => ListTile(
+                  leading: const CircleAvatar(
                       backgroundColor: Colors.blueAccent,
-                      child: Icon(Icons.person),
-                    ),
-                    title: Text(
-                      k["meno"]!,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(k["status"]!),
-                    trailing: const Icon(
-                      Icons.chevron_right,
-                      color: Colors.blueAccent,
-                    ),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ObrazovkaCatu(
-                          menoKamaranda: k["meno"]!,
-                          onCudziPaketZachyteny: (nv) =>
-                              setState(() => vystrahyVlny.add(nv)),
-                          onPolohaZachytena: (lat, lon, cas) {
-                            setState(() {
-                              _polohy[k["meno"]!] = {
-                                "lat": lat,
-                                "lon": lon,
-                                "cas": cas,
-                              };
-                            });
-                          },
-                        ),
+                      child: Icon(Icons.person)),
+                  title: Text(k["meno"]!,
+                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text(k["status"]!),
+                  trailing: const Icon(Icons.chevron_right,
+                      color: Colors.blueAccent),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => ObrazovkaCatu(
+                        menoKamaranda: k["meno"]!,
+                        onCudziPaketZachyteny: (nv) =>
+                            setState(() => vystrahyVlny.add(nv)),
+                        onPolohaZachytena: (lat, lon, cas) {
+                          setState(() {
+                            _polohy[k["meno"]!] = {
+                              "lat": lat,
+                              "lon": lon,
+                              "cas": cas,
+                            };
+                          });
+                        },
                       ),
                     ),
                   ),
-                ),
+                )),
               ],
             ),
           ),
@@ -362,12 +337,16 @@ class _ObravovkaKontaktovState extends State<ObravovkaKontaktov> {
   }
 }
 
-// NOVÁ OBRAZOVKA - OFFLINE MAPA
+// NOVA OBRAZOVKA - OFFLINE MAPA
 class MapovyScreen extends StatelessWidget {
   final List<PolohaBodu> body;
   final Function(int) formatCas;
 
-  const MapovyScreen({super.key, required this.body, required this.formatCas});
+  const MapovyScreen({
+    super.key,
+    required this.body,
+    required this.formatCas,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -390,25 +369,19 @@ class MapovyScreen extends StatelessWidget {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(
-                                Icons.map,
-                                size: 80,
-                                color: Colors.grey[600],
-                              ),
+                              Icon(Icons.map, size: 80,
+                                  color: Colors.grey[600]),
                               const SizedBox(height: 10),
-                              const Text(
-                                'Offline mapa - Pariz',
-                                style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 16,
-                                ),
-                              ),
+                              const Text('Offline mapa - Pariz',
+                                  style: TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 16)),
                             ],
                           ),
                         ),
-                        // Body na mape (simulácia pozícií)
+                        // Body na mape (simulacia pozicii)
                         ...body.map((bod) {
-                          // Simulácia pozícií na mape (0-100%)
+                          // Simulacia pozicii na mape (0-100%)
                           double x = ((bod.lon - 2.25) / 0.45) * 100;
                           double y = ((bod.lat - 48.75) / 0.25) * 100;
 
@@ -416,9 +389,9 @@ class MapovyScreen extends StatelessWidget {
                           y = y.clamp(5, 95);
 
                           return Positioned(
-                            left: (x / 100) * MediaQuery.of(context).size.width,
-                            top:
-                                (y / 100) *
+                            left: (x / 100) *
+                                MediaQuery.of(context).size.width,
+                            top: (y / 100) *
                                 (MediaQuery.of(context).size.height - 200),
                             child: Column(
                               children: [
@@ -429,9 +402,7 @@ class MapovyScreen extends StatelessWidget {
                                     shape: BoxShape.circle,
                                     color: bod.farba,
                                     border: Border.all(
-                                      color: Colors.white,
-                                      width: 2,
-                                    ),
+                                        color: Colors.white, width: 2),
                                     boxShadow: [
                                       BoxShadow(
                                         color: bod.farba.withOpacity(0.5),
@@ -442,24 +413,18 @@ class MapovyScreen extends StatelessWidget {
                                   ),
                                   child: Center(
                                     child: bod.typ == "kontakt"
-                                        ? const Icon(
-                                            Icons.person,
+                                        ? const Icon(Icons.person,
                                             size: 20,
-                                            color: Colors.white,
-                                          )
-                                        : const Icon(
-                                            Icons.warning,
+                                            color: Colors.white)
+                                        : const Icon(Icons.warning,
                                             size: 20,
-                                            color: Colors.black,
-                                          ),
+                                            color: Colors.black),
                                   ),
                                 ),
                                 const SizedBox(height: 4),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 6,
-                                    vertical: 2,
-                                  ),
+                                      horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
                                     color: Colors.black87,
                                     borderRadius: BorderRadius.circular(4),
@@ -469,17 +434,15 @@ class MapovyScreen extends StatelessWidget {
                                       Text(
                                         bod.meno ?? bod.nazov,
                                         style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.bold,
-                                        ),
+                                            color: Colors.white,
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.bold),
                                       ),
                                       Text(
                                         formatCas(bod.casovy_razitko),
                                         style: const TextStyle(
-                                          color: Colors.white70,
-                                          fontSize: 8,
-                                        ),
+                                            color: Colors.white70,
+                                            fontSize: 8),
                                       ),
                                     ],
                                   ),
@@ -499,75 +462,56 @@ class MapovyScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Legenda:',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.amber,
-                        ),
-                      ),
+                      const Text('Legenda:',
+                          style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.amber)),
                       const SizedBox(height: 8),
                       Row(
                         children: [
                           Container(
-                            width: 24,
-                            height: 24,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.blueAccent,
-                            ),
-                          ),
+                              width: 24,
+                              height: 24,
+                              decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.blueAccent)),
                           const SizedBox(width: 8),
-                          const Text(
-                            'Kontakty',
-                            style: TextStyle(fontSize: 12),
-                          ),
+                          const Text('Kontakty',
+                              style: TextStyle(fontSize: 12)),
                           const SizedBox(width: 24),
                           Container(
-                            width: 24,
-                            height: 24,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.greenAccent,
-                            ),
-                          ),
+                              width: 24,
+                              height: 24,
+                              decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.greenAccent)),
                           const SizedBox(width: 8),
-                          const Text(
-                            'Vystraha - Daleko',
-                            style: TextStyle(fontSize: 12),
-                          ),
+                          const Text('Vystraha - Daleko',
+                              style: TextStyle(fontSize: 12)),
                         ],
                       ),
                       const SizedBox(height: 8),
                       Row(
                         children: [
                           Container(
-                            width: 24,
-                            height: 24,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.yellowAccent,
-                            ),
-                          ),
+                              width: 24,
+                              height: 24,
+                              decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.yellowAccent)),
                           const SizedBox(width: 8),
-                          const Text(
-                            'Vystraha - Stredno',
-                            style: TextStyle(fontSize: 12),
-                          ),
+                          const Text('Vystraha - Stredno',
+                              style: TextStyle(fontSize: 12)),
                           const SizedBox(width: 20),
                           Container(
-                            width: 24,
-                            height: 24,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.redAccent,
-                            ),
-                          ),
+                              width: 24,
+                              height: 24,
+                              decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.redAccent)),
                           const SizedBox(width: 8),
-                          const Text(
-                            'Vystraha - Blizko',
-                            style: TextStyle(fontSize: 12),
-                          ),
+                          const Text('Vystraha - Blizko',
+                              style: TextStyle(fontSize: 12)),
                         ],
                       ),
                     ],
@@ -604,24 +548,21 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
   double? _kamarandLat;
   double? _kamarandLon;
   String _vzdialenostVListe = "Poloha neznama";
-  bool _zobrazitDesifrovanyStext = false;
 
   String _generujID() {
     return DateTime.now().millisecondsSinceEpoch.toString();
   }
 
   double _vypocitajVzdialenostCislo(
-    double lat1,
-    double lon1,
-    double lat2,
-    double lon2,
-  ) {
+      double lat1, double lon1, double lat2, double lon2) {
     var p = 0.017453292519943295;
     var c = cos;
-    var a =
-        0.5 -
-        c((lat2 - lat1) * p) / 2 +
-        c(lat1 * p) * c(lat2 * p) * (1 - c((lon2 - lon1) * p)) / 2;
+    var a = 0.5 -
+            c((lat2 - lat1) * p) / 2 +
+            c(lat1 * p) *
+                c(lat2 * p) *
+                (1 - c((lon2 - lon1) * p)) /
+                2;
     return 12742 * asin(sqrt(a));
   }
 
@@ -664,52 +605,55 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
     widget.onPolohaZachytena(_mojeLat, _mojeLon, casNow);
 
     Future.delayed(const Duration(seconds: 1), () {
-      setState(() {
-        _kamarandLat = 48.8944;
-        _kamarandLon = 2.3912;
-        int casKamarada = DateTime.now().millisecondsSinceEpoch;
+      if (mounted) {
+        setState(() {
+          _kamarandLat = 48.8944;
+          _kamarandLon = 2.3912;
+          int casKamarada = DateTime.now().millisecondsSinceEpoch;
 
-        _vzdialenostVListe =
-            "${_vypocitajVzdialenostCislo(_mojeLat, _mojeLon, _kamarandLat!, _kamarandLon!).toStringAsFixed(2)} km";
+          _vzdialenostVListe =
+              "${_vypocitajVzdialenostCislo(_mojeLat, _mojeLon, _kamarandLat!, _kamarandLon!).toStringAsFixed(2)} km";
 
-        String kamaradPoloha = "GPS:$_kamarandLat,$_kamarandLon";
-        String sifrovanaKamaradLokal = SifrovaciaSluzba.sifrovajAES(
-          kamaradPoloha,
-        );
-        String hashKamarad = SifrovaciaSluzba.generujHash(kamaradPoloha);
+          String kamaradPoloha = "GPS:$_kamarandLat,$_kamarandLon";
+          String sifrovanaKamaradLokal =
+              SifrovaciaSluzba.sifrovajAES(kamaradPoloha);
+          String hashKamarad =
+              SifrovaciaSluzba.generujHash(kamaradPoloha);
 
-        SpravaZaznam zaznnamKamarad = SpravaZaznam(
-          id: _generujID(),
-          sifrovanyObsah: SifrovaciaSluzba.sifrovajAES("Kamarad poslal polohu"),
-          sifrovanaPoloha: sifrovanaKamaradLokal,
-          typ: "poloha",
-          smer: "prijata",
-          casovy_razitko: casKamarada,
-          hash: hashKamarad,
-          kontakt: widget.menoKamaranda,
-          lat: _kamarandLat,
-          lon: _kamarandLon,
-        );
+          SpravaZaznam zaznnamKamarad = SpravaZaznam(
+            id: _generujID(),
+            sifrovanyObsah:
+                SifrovaciaSluzba.sifrovajAES("Kamarad poslal polohu"),
+            sifrovanaPoloha: sifrovanaKamaradLokal,
+            typ: "poloha",
+            smer: "prijata",
+            casovy_razitko: casKamarada,
+            hash: hashKamarad,
+            kontakt: widget.menoKamaranda,
+            lat: _kamarandLat,
+            lon: _kamarandLon,
+          );
 
-        _sifrovanaHistoria.add(zaznnamKamarad);
-        _zobrazovaneSpravy.add({
-          "typ": "poloha",
-          "smer": "prijata",
-          "obsah": "Kamarad poslal polohu",
-          "sifra": sifrovanaKamaradLokal.substring(0, 30) + "...",
-          "desifrovaneSifra": sifrovanaKamaradLokal,
-          "casovy_razitko": casKamarada,
+          _sifrovanaHistoria.add(zaznnamKamarad);
+          _zobrazovaneSpravy.add({
+            "typ": "poloha",
+            "smer": "prijata",
+            "obsah": "Kamarad poslal polohu",
+            "sifra": sifrovanaKamaradLokal.substring(0, 30) + "...",
+            "desifrovaneSifra": sifrovanaKamaradLokal,
+            "casovy_razitko": casKamarada,
+          });
+
+          widget.onPolohaZachytena(
+              _kamarandLat!, _kamarandLon!, casKamarada);
         });
-
-        widget.onPolohaZachytena(_kamarandLat!, _kamarandLon!, casKamarada);
-      });
+      }
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Poloha odoslana'),
-        backgroundColor: Colors.greenAccent,
-      ),
+          content: Text('Poloha odoslana'),
+          backgroundColor: Colors.greenAccent),
     );
   }
 
@@ -728,20 +672,18 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
               children: [
                 const Icon(Icons.map, size: 48, color: Colors.greenAccent),
                 const SizedBox(height: 10),
-                const Text(
-                  'Nacitane offline dlazidce z disku',
-                  style: TextStyle(color: Colors.black, fontSize: 12),
-                ),
+                const Text('Nacitane offline dlazidce z disku',
+                    style:
+                        TextStyle(color: Colors.black, fontSize: 12)),
                 Text(
                   kto == "Ja"
                       ? "Lat: $_mojeLat, Lon: $_mojeLon"
                       : "Lat: $_kamarandLat, Lon: $_kamarandLon",
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black),
                 ),
               ],
             ),
@@ -749,14 +691,14 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Zatvorit'),
-          ),
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Zatvorit'))
         ],
       ),
     );
   }
 
+  // OPRAVA: FUNKCIA NA MAZANIE HISTORIE - VSADE FUNGUJE
   void _zobrazitMazanieHistorie() {
     showDialog(
       context: context,
@@ -764,6 +706,7 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
         title: const Text('Vymaz Historiu'),
         content: const Text('Vyber co chces vymaza:'),
         actions: [
+          // TLACITKO 1 - Vymaz Vsetko
           TextButton(
             onPressed: () {
               setState(() {
@@ -773,74 +716,65 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Cela historia bola vymazana'),
-                  backgroundColor: Colors.redAccent,
-                ),
+                    content: Text('Cela historia bola vymazana'),
+                    backgroundColor: Colors.redAccent),
               );
             },
-            child: const Text(
-              'Vymaz Vsetko',
-              style: TextStyle(color: Colors.redAccent),
-            ),
+            child: const Text('Vymaz Vsetko',
+                style: TextStyle(color: Colors.redAccent)),
           ),
+          // TLACITKO 2 - Poslednych 7 dni
           TextButton(
             onPressed: () {
               int sedemDniMs = 7 * 24 * 60 * 60 * 1000;
-              int casLimit = DateTime.now().millisecondsSinceEpoch - sedemDniMs;
+              int casLimit =
+                  DateTime.now().millisecondsSinceEpoch - sedemDniMs;
 
               setState(() {
-                _sifrovanaHistoria.removeWhere(
-                  (z) => z.casovy_razitko < casLimit,
-                );
-                _zobrazovaneSpravy.removeWhere(
-                  (z) =>
-                      (z['casovy_razitko'] ??
-                          DateTime.now().millisecondsSinceEpoch) <
-                      casLimit,
-                );
+                _sifrovanaHistoria
+                    .removeWhere((z) => z.casovy_razitko < casLimit);
+                _zobrazovaneSpravy.removeWhere((z) =>
+                    (z['casovy_razitko'] ??
+                        DateTime.now().millisecondsSinceEpoch) <
+                    casLimit);
               });
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Historia starsia ako 7 dni bola vymazana'),
-                  backgroundColor: Colors.orangeAccent,
-                ),
+                    content: Text('Historia starsia ako 7 dni bola vymazana'),
+                    backgroundColor: Colors.orangeAccent),
               );
             },
-            child: const Text(
-              'Poslednich 7 Dni',
-              style: TextStyle(color: Colors.orangeAccent),
-            ),
+            child: const Text('Poslednich 7 Dni',
+                style: TextStyle(color: Colors.orangeAccent)),
           ),
+          // TLACITKO 3 - Poslednych 24 hodin
           TextButton(
             onPressed: () {
               int jedanDenMs = 24 * 60 * 60 * 1000;
-              int casLimit = DateTime.now().millisecondsSinceEpoch - jedanDenMs;
+              int casLimit =
+                  DateTime.now().millisecondsSinceEpoch - jedanDenMs;
 
               setState(() {
-                _sifrovanaHistoria.removeWhere(
-                  (z) => z.casovy_razitko < casLimit,
-                );
-                _zobrazovaneSpravy.removeWhere(
-                  (z) =>
-                      (z['casovy_razitko'] ??
-                          DateTime.now().millisecondsSinceEpoch) <
-                      casLimit,
-                );
+                _sifrovanaHistoria
+                    .removeWhere((z) => z.casovy_razitko < casLimit);
+                _zobrazovaneSpravy.removeWhere((z) =>
+                    (z['casovy_razitko'] ??
+                        DateTime.now().millisecondsSinceEpoch) <
+                    casLimit);
               });
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Historia starsia ako 24 hodin bola vymazana'),
-                  backgroundColor: Colors.amberAccent,
-                ),
+                    content: Text(
+                        'Historia starsia ako 24 hodin bola vymazana'),
+                    backgroundColor: Colors.amberAccent),
               );
             },
-            child: const Text(
-              'Poslednich 24 Hodin',
-              style: TextStyle(color: Colors.amberAccent),
-            ),
+            child: const Text('Poslednich 24 Hodin',
+                style: TextStyle(color: Colors.amberAccent)),
           ),
+          // TLACITKO 4 - Posledna 1 hodina
           TextButton(
             onPressed: () {
               int jednaHodinaMs = 60 * 60 * 1000;
@@ -848,32 +782,29 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                   DateTime.now().millisecondsSinceEpoch - jednaHodinaMs;
 
               setState(() {
-                _sifrovanaHistoria.removeWhere(
-                  (z) => z.casovy_razitko < casLimit,
-                );
-                _zobrazovaneSpravy.removeWhere(
-                  (z) =>
-                      (z['casovy_razitko'] ??
-                          DateTime.now().millisecondsSinceEpoch) <
-                      casLimit,
-                );
+                _sifrovanaHistoria
+                    .removeWhere((z) => z.casovy_razitko < casLimit);
+                _zobrazovaneSpravy.removeWhere((z) =>
+                    (z['casovy_razitko'] ??
+                        DateTime.now().millisecondsSinceEpoch) <
+                    casLimit);
               });
               Navigator.pop(context);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Historia starsia ako 1 hodina bola vymazana'),
-                  backgroundColor: Colors.greenAccent,
-                ),
+                    content: Text(
+                        'Historia starsia ako 1 hodina bola vymazana'),
+                    backgroundColor: Colors.greenAccent),
               );
             },
-            child: const Text(
-              'Posledna 1 Hodina',
-              style: TextStyle(color: Colors.greenAccent),
-            ),
+            child: const Text('Posledna 1 Hodina',
+                style: TextStyle(color: Colors.greenAccent)),
           ),
+          // ZRUSIT
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Zrusit', style: TextStyle(color: Colors.grey)),
+            child: const Text('Zrusit',
+                style: TextStyle(color: Colors.grey)),
           ),
         ],
       ),
@@ -894,12 +825,13 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                   itemCount: _sifrovanaHistoria.length,
                   itemBuilder: (context, index) {
                     final zaznam = _sifrovanaHistoria[index];
-                    final desifrovany = SifrovaciaSluzba.desifrovajAES(
-                      zaznam.sifrovanyObsah,
-                    );
-                    final desifrovanaPoloha = zaznam.sifrovanaPoloha.isNotEmpty
-                        ? SifrovaciaSluzba.desifrovajAES(zaznam.sifrovanaPoloha)
-                        : "";
+                    final desifrovany = SifrovaciaSluzba
+                        .desifrovajAES(zaznam.sifrovanyObsah);
+                    final desifrovanaPoloha =
+                        zaznam.sifrovanaPoloha.isNotEmpty
+                            ? SifrovaciaSluzba.desifrovajAES(
+                                zaznam.sifrovanaPoloha)
+                            : "";
 
                     return Card(
                       color: Colors.black38,
@@ -909,43 +841,30 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              '[${zaznam.smer}] ${zaznam.typ}',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.amberAccent,
-                              ),
-                            ),
+                                '[${zaznam.smer}] ${zaznam.typ}',
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.amberAccent)),
                             const SizedBox(height: 4),
-                            Text(
-                              'Obsah: $desifrovany',
-                              style: const TextStyle(fontSize: 11),
-                            ),
+                            Text('Obsah: $desifrovany',
+                                style:
+                                    const TextStyle(fontSize: 11)),
                             if (zaznam.typ == "poloha" &&
                                 desifrovanaPoloha.isNotEmpty) ...[
                               const SizedBox(height: 4),
-                              Text(
-                                'Poloha: $desifrovanaPoloha',
-                                style: const TextStyle(
-                                  fontSize: 10,
-                                  color: Colors.greenAccent,
-                                ),
-                              ),
+                              Text('Poloha: $desifrovanaPoloha',
+                                  style: const TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.greenAccent)),
                             ],
                             const SizedBox(height: 4),
                             Text(
-                              'Hash: ${zaznam.hash.substring(0, 16)}...',
-                              style: const TextStyle(
-                                fontSize: 9,
-                                color: Colors.grey,
-                              ),
-                            ),
-                            Text(
-                              'Cas: ${_formatujCas(zaznam.casovy_razitko)}',
-                              style: const TextStyle(
-                                fontSize: 9,
-                                color: Colors.grey,
-                              ),
-                            ),
+                                'Hash: ${zaznam.hash.substring(0, 16)}...',
+                                style: const TextStyle(
+                                    fontSize: 9, color: Colors.grey)),
+                            Text('Cas: ${_formatujCas(zaznam.casovy_razitko)}',
+                                style: const TextStyle(
+                                    fontSize: 9, color: Colors.grey)),
                           ],
                         ),
                       ),
@@ -955,9 +874,8 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Zatvorit'),
-          ),
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Zatvorit'))
         ],
       ),
     );
@@ -971,10 +889,9 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Cet: ${widget.menoKamaranda}'),
-            Text(
-              'Vzdialenost: $_vzdialenostVListe',
-              style: const TextStyle(fontSize: 12, color: Colors.amberAccent),
-            ),
+            Text('Vzdialenost: $_vzdialenostVListe',
+                style: const TextStyle(
+                    fontSize: 12, color: Colors.amberAccent))
           ],
         ),
         backgroundColor: Colors.blueGrey,
@@ -995,7 +912,8 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
           ),
           IconButton(
             icon: const Icon(Icons.radar, color: Colors.orangeAccent),
-            onPressed: () => _simulujCudziPaket(48.9500, 2.4500, false, ""),
+            onPressed: () =>
+                _simulujCudziPaket(48.9500, 2.4500, false, ""),
           ),
         ],
       ),
@@ -1005,9 +923,7 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
             child: _zobrazovaneSpravy.isEmpty
                 ? const Center(
                     child: Text(
-                      'Zatial ziadne spravy.\nKlikni na polohu aby ste zdielali polohu.',
-                    ),
-                  )
+                        'Zatial ziadne spravy.\nKlikni na polohu aby ste zdielali polohu.'))
                 : ListView.builder(
                     padding: const EdgeInsets.all(16),
                     itemCount: _zobrazovaneSpravy.length,
@@ -1028,8 +944,8 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                               color: isPoloha
                                   ? Colors.deepPurple
                                   : (isOdoslana
-                                        ? Colors.blueAccent
-                                        : Colors.teal),
+                                      ? Colors.blueAccent
+                                      : Colors.teal),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Column(
@@ -1037,38 +953,33 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                                   ? CrossAxisAlignment.end
                                   : CrossAxisAlignment.start,
                               children: [
-                                Text(
-                                  msg['obsah']!,
-                                  style: const TextStyle(fontSize: 16),
-                                ),
+                                Text(msg['obsah']!,
+                                    style:
+                                        const TextStyle(fontSize: 16)),
                                 const SizedBox(height: 4),
-                                Text(
-                                  '${msg['sifra']!}',
-                                  style: const TextStyle(
-                                    fontSize: 8,
-                                    color: Colors.white60,
-                                    fontStyle: FontStyle.italic,
-                                  ),
-                                ),
+                                Text('${msg['sifra']!}',
+                                    style: const TextStyle(
+                                        fontSize: 8,
+                                        color: Colors.white60,
+                                        fontStyle: FontStyle.italic)),
                                 if (msg['casovy_razitko'] != null) ...[
                                   const SizedBox(height: 4),
                                   Text(
-                                    '${_formatujCas(msg['casovy_razitko'])}',
-                                    style: const TextStyle(
-                                      fontSize: 8,
-                                      color: Colors.white60,
-                                    ),
-                                  ),
+                                      '${_formatujCas(msg['casovy_razitko'])}',
+                                      style: const TextStyle(
+                                          fontSize: 8,
+                                          color: Colors.white60)),
                                 ],
                                 if (isPoloha) ...[
                                   const SizedBox(height: 8),
                                   ElevatedButton(
                                     onPressed: () => _otvoritOfflineMapu(
-                                      isOdoslana ? "Ja" : widget.menoKamaranda,
-                                    ),
+                                        isOdoslana
+                                            ? "Ja"
+                                            : widget.menoKamaranda),
                                     child: const Text('Zobraz mapu'),
                                   ),
-                                ],
+                                ]
                               ],
                             ),
                           ),
@@ -1083,10 +994,8 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
             child: Row(
               children: [
                 IconButton(
-                  icon: const Icon(
-                    Icons.location_on,
-                    color: Colors.amberAccent,
-                  ),
+                  icon: const Icon(Icons.location_on,
+                      color: Colors.amberAccent),
                   onPressed: _odoslatPolohu,
                   tooltip: 'Zdielaj polohu',
                 ),
@@ -1094,9 +1003,8 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                   child: TextField(
                     controller: _textController,
                     decoration: const InputDecoration(
-                      hintText: 'Napis spravu...',
-                      border: InputBorder.none,
-                    ),
+                        hintText: 'Napis spravu...',
+                        border: InputBorder.none),
                   ),
                 ),
                 IconButton(
@@ -1104,13 +1012,12 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                   onPressed: () {
                     if (_textController.text.trim().isEmpty) return;
 
-                    String sifrovanaSprava = SifrovaciaSluzba.sifrovajAES(
-                      _textController.text,
-                    );
+                    String sifrovanaSprava =
+                        SifrovaciaSluzba.sifrovajAES(_textController.text);
                     String hash = SifrovaciaSluzba.generujHash(
-                      _textController.text,
-                    );
-                    int casNow = DateTime.now().millisecondsSinceEpoch;
+                        _textController.text);
+                    int casNow =
+                        DateTime.now().millisecondsSinceEpoch;
 
                     SpravaZaznam zaznam = SpravaZaznam(
                       id: _generujID(),
@@ -1129,19 +1036,20 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                         "typ": "text",
                         "smer": "odoslana",
                         "obsah": _textController.text,
-                        "sifra": sifrovanaSprava.substring(0, 30) + "...",
+                        "sifra": sifrovanaSprava.substring(0, 30) +
+                            "...",
                         "desifrovaneSifra": sifrovanaSprava,
                         "casovy_razitko": casNow,
                       });
                     });
 
-                    String textForResponse = _textController.text;
                     _textController.clear();
 
                     Future.delayed(const Duration(seconds: 1), () {
                       if (mounted) {
                         setState(() {
-                          String response = "Potvrdenie: Sprava prijata";
+                          String response =
+                              "Potvrdenie: Sprava prijata";
                           String sifrovanaOdpoved =
                               SifrovaciaSluzba.sifrovajAES(response);
                           int casOdpovede =
@@ -1151,21 +1059,26 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
                             "typ": "text",
                             "smer": "prijata",
                             "obsah": response,
-                            "sifra": sifrovanaOdpoved.substring(0, 30) + "...",
+                            "sifra": sifrovanaOdpoved
+                                    .substring(0, 30) +
+                                "...",
                             "casovy_razitko": casOdpovede,
                           });
 
-                          SpravaZaznam zaznamOdpoved = SpravaZaznam(
+                          SpravaZaznam zaznamOdpoved =
+                              SpravaZaznam(
                             id: _generujID(),
                             sifrovanyObsah: sifrovanaOdpoved,
                             sifrovanaPoloha: "",
                             typ: "text",
                             smer: "prijata",
                             casovy_razitko: casOdpovede,
-                            hash: SifrovaciaSluzba.generujHash(response),
+                            hash: SifrovaciaSluzba.generujHash(
+                                response),
                             kontakt: widget.menoKamaranda,
                           );
-                          _sifrovanaHistoria.add(zaznamOdpoved);
+                          _sifrovanaHistoria
+                              .add(zaznamOdpoved);
                         });
                       }
                     });
@@ -1179,17 +1092,18 @@ class _ObrazovkaCatuState extends State<ObrazovkaCatu> {
     );
   }
 
-  void _simulujCudziPaket(double lat, double lon, bool cit, String obs) {
+  void _simulujCudziPaket(
+      double lat, double lon, bool cit, String obs) {
     widget.onCudziPaketZachyteny({
-      "vzdialenost": _vypocitajVzdialenostCislo(_mojeLat, _mojeLon, lat, lon),
+      "vzdialenost":
+          _vypocitajVzdialenostCislo(_mojeLat, _mojeLon, lat, lon),
       "citatelny": cit,
-      "obsah": obs,
+      "obsah": obs
     });
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Zachyteny neznamny radiovy paket!'),
-        backgroundColor: Colors.red,
-      ),
+          content: Text('Zachyteny neznamny radiovy paket!'),
+          backgroundColor: Colors.red),
     );
   }
 
@@ -1208,9 +1122,8 @@ class ObrazovkaVystrah extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Radar: Nezname signaly'),
-        backgroundColor: const Color(0xFFB71C1C),
-      ),
+          title: const Text('Radar: Nezname signaly'),
+          backgroundColor: const Color(0xFFB71C1C)),
       body: vystrahy.isEmpty
           ? const Center(child: Text('V eteri je pokoj.'))
           : ListView.builder(
@@ -1222,7 +1135,9 @@ class ObrazovkaVystrah extends StatelessWidget {
                 bool cit = v["citatelny"];
                 Color farba = dist <= 15
                     ? Colors.redAccent
-                    : (dist <= 50 ? Colors.orangeAccent : Colors.greenAccent);
+                    : (dist <= 50
+                        ? Colors.orangeAccent
+                        : Colors.greenAccent);
 
                 return Card(
                   color: Colors.black38,
@@ -1232,21 +1147,22 @@ class ObrazovkaVystrah extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          mainAxisAlignment:
+                              MainAxisAlignment.spaceBetween,
                           children: [
                             const Text('Signal'),
                             Text(
-                              '${dist.toStringAsFixed(2)} km',
-                              style: TextStyle(
-                                color: farba,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
+                                '${dist.toStringAsFixed(2)} km',
+                                style: TextStyle(
+                                    color: farba,
+                                    fontWeight: FontWeight.bold)),
                           ],
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          cit ? 'Obsah: "${v["obsah"]}"' : 'Paket je sifrovany',
+                          cit
+                              ? 'Obsah: "${v["obsah"]}"'
+                              : 'Paket je sifrovany',
                           style: TextStyle(color: farba),
                         ),
                       ],
